@@ -23,9 +23,9 @@
  * 				Put some comments here
  */
 // Dolibarr environment
-$res = @include("../../main.inc.php"); // From htdocs directory
+$res = @include "../../main.inc.php"; // From htdocs directory
 if (! $res) {
-    $res = @include("../../../main.inc.php"); // From "custom" directory
+	$res = @include "../../../main.inc.php"; // From "custom" directory
 }
 
 // Libraries
@@ -37,7 +37,7 @@ $langs->load("scrumboard@scrumboard");
 
 // Access control
 if (! $user->admin) {
-    accessforbidden();
+	accessforbidden();
 }
 
 /*
@@ -48,22 +48,22 @@ llxHeader('', $langs->trans($page_name));
 
 // Subheader
 $linkback = '<a href="' . DOL_URL_ROOT . '/admin/modules.php">'
-    . $langs->trans("BackToModuleList") . '</a>';
+	. $langs->trans("BackToModuleList") . '</a>';
 print load_fiche_titre($langs->trans($page_name), $linkback);
 
 // Configuration header
 $head = scrumboardAdminPrepareHead();
 print dol_get_fiche_head(
-    $head,
-    'about',
-    $langs->trans("Module104210Name"),
-    0,
-    'module.svg@scrumboard'
+	$head,
+	'about',
+	$langs->trans("Module104210Name"),
+	0,
+	'module.svg@scrumboard'
 );
 
 // About page goes here
 require_once __DIR__ . '/../class/techatm.class.php';
-$techATM = new \scrumboard\TechATM($db);
+$techATM = new \ATM\scrumboard\TechATM($db);
 
 require_once __DIR__ . '/../core/modules/modscrumboard.class.php';
 $moduleDescriptor = new modscrumboard($db);
