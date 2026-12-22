@@ -7,7 +7,7 @@ optionnel accessible depuis le menu Projets.
 ## Stack
 
 - PHP / Dolibarr (module custom sous `htdocs/custom/scrumboard/`).
-- Compatibilité déclarée : Dolibarr >= 16 (`need_dolibarr_version`), PHP >= 7.0.
+- Compatibilité déclarée : Dolibarr >= 16 (`need_dolibarr_version`), PHP >= 7.1. Compat relue jusqu'à Dolibarr 25 et PHP 8.5 (`doc/COMPAT_V25.md`).
 - Descripteur : `core/modules/modscrumboard.class.php` (numéro module `104210`).
 - Aucune suite de tests (pas de `composer.json`/`phpunit.xml` ; `.travis.yml` est du
   boilerplate obsolète non fonctionnel).

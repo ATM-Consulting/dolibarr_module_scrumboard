@@ -31,6 +31,9 @@ class ScrumboardColumn extends TObjetStd
 	/** @var array $TColumn */
 	public $TColumn = array();
 
+	/** @var int Entity */
+	public $entity;
+
 	/**
 	 * Constructor
 	 */
@@ -146,6 +149,15 @@ class TStory extends TObjetStd
 {
 	/** @var string $tablename */
 	public static $tablename = 'projet_storie';
+
+	/** @var int 1 when the sprint is displayed */
+	public $visible;
+
+	/** @var int|null Start date */
+	public $date_start;
+
+	/** @var int|null End date */
+	public $date_end;
 
 	/**
 	 * Constructor

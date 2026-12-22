@@ -117,8 +117,8 @@ class ActionsScrumboard extends scrumboard\RetroCompatCommonHookActions
 			if ($action == 'addtimespent' && $user->hasRight('projet', 'lire') && getDolGlobalInt('SCRUM_ADD_TIMESPENT_ON_PROJECT_DRAFT')) {
 				$action = 'addtimespent_scrumboard';
 				$error=0;
-				$timespent_durationhour = (double) GETPOST('timespent_durationhour', 'int');
-				$timespent_durationmin = (double) GETPOST('timespent_durationmin', 'int');
+				$timespent_durationhour = (float) GETPOST('timespent_durationhour', 'int');
+				$timespent_durationmin = (float) GETPOST('timespent_durationmin', 'int');
 				if (empty($timespent_durationhour) && empty($timespent_durationmin)) {
 					setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentitiesnoconv("Duration")), null, 'errors');
 					$error++;

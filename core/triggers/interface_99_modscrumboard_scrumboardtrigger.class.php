@@ -30,13 +30,13 @@
  * 				- The name property name must be Mytrigger
  */
 
+require_once DOL_DOCUMENT_ROOT.'/core/triggers/dolibarrtriggers.class.php';
+
 /**
  * Trigger class
  */
-class Interfacescrumboardtrigger
+class Interfacescrumboardtrigger extends DolibarrTriggers
 {
-
-	private $db;
 
 	/**
 	 * Constructor
@@ -45,56 +45,14 @@ class Interfacescrumboardtrigger
 	 */
 	public function __construct($db)
 	{
-		$this->db = $db;
+		parent::__construct($db);
 
 		$this->name = preg_replace('/^Interface/i', '', get_class($this));
 		$this->family = "demo";
-		$this->description = "Triggers of this module are empty functions. They have no effect. They are provided for tutorial purpose only.";
+		$this->description = "Creates the first sprint of a project, removes the sprints and links of a deleted one.";
 		// 'development', 'experimental', 'dolibarr' or version
 		$this->version = 'development';
 		$this->picto = 'scrumboard@scrumboard.png';
-	}
-
-	/**
-	 * Trigger name
-	 *
-	 * 	@return		string	Name of trigger file
-	 */
-	public function getName()
-	{
-		return $this->name;
-	}
-
-	/**
-	 * Trigger description
-	 *
-	 * 	@return		string	Description of trigger file
-	 */
-	public function getDesc()
-	{
-		return $this->description;
-	}
-
-	/**
-	 * Trigger version
-	 *
-	 * 	@return		string	Version of trigger file
-	 */
-	public function getVersion()
-	{
-		global $langs;
-		$langs->load("admin");
-
-		if ($this->version == 'development') {
-			return $langs->trans("Development");
-		} elseif ($this->version == 'experimental')
-
-				return $langs->trans("Experimental");
-		elseif ($this->version == 'dolibarr') return DOL_VERSION;
-		elseif ($this->version) return $this->version;
-		else {
-			return $langs->trans("Unknown");
-		}
 	}
 
 	/**
@@ -109,7 +67,7 @@ class Interfacescrumboardtrigger
 	 * 	@param		conf		$conf		Object conf
 	 * 	@return		int						<0 if KO, 0 if no triggered ran, >0 if OK
 	 */
-	public function runTrigger($action, $object, $user, $langs, $conf)
+	public function runTrigger($action, $object, User $user, Translate $langs, Conf $conf)
 	{
 		// Put here code you want to execute when a Dolibarr business events occurs.
 		// Data and type of action are stored into $object and $action

@@ -7,6 +7,8 @@
 - FIX : Shared scrumboard left menu hidden - rename constant SCRUM_USE_GLOBAL_BOARD to SCRUM_USE_SHARED_BOARD ("_GLOBAL" substring was rejected by dol_eval as a forbidden superglobal token, breaking the menu 'enabled' condition on Dolibarr 22+) - 2.8.2
 
 ## Release 2.8
+- FIX : COMPATV25 - Dolibarr 25 and PHP 8.5 compatibility: the module keeps its icon in the module list - *22/12/2026* - 2.8.6
+    + On upgrade: PHP 7.1 is now the minimum version, needed by the TechATM class shared by the ATM modules
 - FIX : Compat V24 - add CSRF token on add-resource-to-task link (MAIN_SECURITY_CSRF_WITH_TOKEN=3) - *03/06/2026* - 2.8.1
 - NEW : Release V23 - *08/04/2026* - 2.8
 

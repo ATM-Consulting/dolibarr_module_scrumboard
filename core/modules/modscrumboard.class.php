@@ -55,15 +55,13 @@ class modscrumboard extends DolibarrModules
 		// Module description, used if translation 'ModuleXXXDesc' not found
 		$this->description = "Module pour gérer les tâches projet sur une vue kanban";
 		// Possible values for version are: 'development', 'experimental' or version
-		$this->version = '2.8.5';
+		$this->version = '2.8.6';
 		// Url to the file with the last version number of this module
 		require_once __DIR__ . '/../../class/techatm.class.php';
-		$this->url_last_version = \scrumboard\TechATM::getLastModuleVersionUrl($this);
+		$this->url_last_version = \ATM\scrumboard\TechATM::getLastModuleVersionUrl($this);
 
 		// Key used in llx_const table to save module status enabled/disabled
 		$this->const_name = 'MAIN_MODULE_' . strtoupper($this->name);
-		// Where to store the module in setup page (0=common)
-		$this->special = 0;
 		$this->picto = 'module.svg@scrumboard';
 
 		// Module parts (triggers, hooks, ...)
@@ -81,7 +79,7 @@ class modscrumboard extends DolibarrModules
 		// Dependencies
 		$this->depends = array();
 		$this->requiredby = array();
-		$this->phpmin = array(7, 0);
+		$this->phpmin = array(7, 1);
 		$this->need_dolibarr_version = array(16, 0);
 		$this->langfiles = array("scrumboard@scrumboard");
 
@@ -93,12 +91,12 @@ class modscrumboard extends DolibarrModules
 			'project:+scrumboard:ScrumBoard:scrumboard@scrumboard::/scrumboard/scrum.php?id=__ID__'
 		);
 
-		// Dictionnaries. Stub $conf->scrumboard to avoid warnings when module is not enabled yet.
+		// Dictionaries. Stub $conf->scrumboard to avoid warnings when module is not enabled yet.
 		if (!isModEnabled('scrumboard')) {
 			$conf->scrumboard = new stdClass();
 			$conf->scrumboard->enabled = 0;
 		}
-		$this->dictionnaries = array(
+		$this->dictionaries = array(
 			'langs' => 'scrumboard@scrumboard',
 			'tabname' => array(
 				$db->prefix() . 'c_scrum_columns'
